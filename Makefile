@@ -41,3 +41,19 @@ db-reset: ## データベースをリセット
 
 clean: ## コンテナとボリュームを削除
 	docker compose down -v
+
+authenticate:
+	docker compose exec web bin/rails generate authentication
+	make db-migrate
+
+root_page:
+	docker compose exec web bin/rails g controller Home index
+	sed -i '/Rails.application.routes.draw do/a\
+		  root "home#index"
+		' config/routes.rb
+
+sign_up:
+	docker compose exec web bin/rails g controller SignUps
+	sed -i '/^end$/i\
+	  resource :sign_up, only: [:show, :create]
+	' config/routes.rb
