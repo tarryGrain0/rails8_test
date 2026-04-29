@@ -1,28 +1,35 @@
-<h1>新規登録</h1>
+<section class="auth-shell">
+  <div class="auth-panel auth-panel--single">
+    <div class="auth-card">
+      <div class="auth-card__header">
+        <h2>新規登録</h2>
+      </div>
 
-<%= form_with model: @user, url: sign_up_path do |form| %>
-  <% if @user.errors.any? %>
-    <div>
-      <%= @user.errors.full_messages.first %>
+      <%= tag.div(@user.errors.full_messages.first, class: "auth-alert auth-alert--error") if @user.errors.any? %>
+
+      <%= form_with model: @user, url: sign_up_path, class: "auth-form" do |form| %>
+        <div class="auth-field">
+          <%= form.label :email_address, "メールアドレス" %>
+          <%= form.email_field :email_address, required: true, autocomplete: "email", placeholder: "you@example.com", class: "auth-input" %>
+        </div>
+
+        <div class="auth-field">
+          <%= form.label :password, "パスワード" %>
+          <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "パスワード", class: "auth-input" %>
+        </div>
+
+        <div class="auth-field">
+          <%= form.label :password_confirmation, "パスワード確認" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "パスワード再入力", class: "auth-input" %>
+        </div>
+
+        <%= form.submit "登録", class: "auth-submit" %>
+      <% end %>
+
+      <p class="auth-card__footer">
+        アカウントをお持ちの方は
+        <%= link_to "ログイン", new_session_path, class: "auth-link" %>
+      </p>
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :email_address, "メールアドレス" %>
-    <%= form.email_field :email_address, required: true, autocomplete: "email" %>
   </div>
-
-  <div>
-    <%= form.label :password, "パスワード" %>
-    <%= form.password_field :password, required: true, autocomplete: "new-password" %>
-  </div>
-
-  <div>
-    <%= form.label :password_confirmation, "パスワード確認" %>
-    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
-  </div>
-
-  <div>
-    <%= form.submit "登録" %>
-  </div>
-<% end %>
+</section>
