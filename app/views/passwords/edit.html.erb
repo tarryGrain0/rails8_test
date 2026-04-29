@@ -1,0 +1,29 @@
+<section class="auth-shell">
+  <div class="auth-panel auth-panel--single">
+    <div class="auth-card">
+      <div class="auth-card__header">
+        <h2>パスワード再設定</h2>
+      </div>
+
+      <%= tag.div(flash[:alert], class: "auth-alert auth-alert--error") if flash[:alert] %>
+
+      <%= form_with url: password_path(params[:token]), method: :put, class: "auth-form" do |form| %>
+        <div class="auth-field">
+          <%= form.label :password, "新しいパスワード" %>
+          <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "新しいパスワード", maxlength: 72, class: "auth-input" %>
+        </div>
+
+        <div class="auth-field">
+          <%= form.label :password_confirmation, "パスワード確認" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "パスワード再入力", maxlength: 72, class: "auth-input" %>
+        </div>
+
+        <%= form.submit "保存", class: "auth-submit" %>
+      <% end %>
+
+      <p class="auth-card__footer">
+        <%= link_to "ログインに戻る", new_session_path, class: "auth-link" %>
+      </p>
+    </div>
+  </div>
+</section>
